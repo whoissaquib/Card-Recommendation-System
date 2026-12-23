@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CardWise — Best Card &amp; UPI Picker</title>
+  
+  
+  
+  <style>
+:root {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --border: #263348;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --emerald: #10b981;
+  --emerald-dim: rgba(16, 185, 129, 0.14);
+  --cyan: #06b6d4;
+  --amber: #f59e0b;
+  --amber-dim: rgba(245, 158, 11, 0.14);
+  --rose: #f43f5e;
+  --rose-dim: rgba(244, 63, 94, 0.14);
+  --blue: #3b82f6;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.4;
+}
+
+.app-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-bottom: calc(82px + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(11, 17, 32, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+  background: linear-gradient(135deg, var(--emerald), var(--cyan));
+  color: #06281e;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.install-btn {
+  border: 1px solid var(--emerald);
+  background: var(--emerald-dim);
+  color: #6ee7b7;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.main-content {
+  padding: 12px 14px;
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+.card-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px;
+}
+
+.card-block h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.muted {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.mini-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.mini-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: #cbd5e1;
+  border: 1px solid var(--border);
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.toggle-pill input {
+  accent-color: var(--emerald);
+  margin: 0;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.seg-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #cbd5e1;
+  padding: 10px 6px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seg-btn.active {
+  background: var(--emerald-dim);
+  border-color: var(--emerald);
+  color: #6ee7b7;
+}
+
+.amount-row {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px 10px;
+  margin-bottom: 8px;
+}
+
+.amount-row:focus-within {
+  border-color: var(--cyan);
+}
+
+.rupee-prefix {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+#amountInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 6px 0;
+}
+
+.clear-btn {
+  border: none;
+  background: var(--surface-2);
+  color: var(--muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.quick-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #e2e8f0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: rgba(6, 182, 212, 0.16);
+  border-color: var(--cyan);
+  color: #67e8f9;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--cyan);
+}
+
+.category-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.cat-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.cat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #e2e8f0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cat-chip.active {
+  background: var(--emerald-dim);
+  border-color: var(--emerald);
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+/* Winner Banner */
+.winner-card {
+  border-radius: 18px;
+  padding: 16px;
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.08) 55%, var(--surface));
+  border: 1.5px solid var(--emerald);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.winner-card.zero-winner {
+  background: linear-gradient(155deg, rgba(244, 63, 94, 0.16), var(--surface));
+  border-color: var(--rose);
+}
+
+.winner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.winner-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  margin-bottom: 4px;
+}
+
+.zero-winner .winner-kicker {
+  color: #fda4af;
+}
+
+.winner-name {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.winner-network {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #f8fafc;
+}
+
+.winner-reward-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.winner-amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: #6ee7b7;
+  line-height: 1.1;
+}
+
+.zero-winner .winner-amount {
+  color: #fda4af;
+}
+
+.winner-rate {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.winner-reason {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.winner-warning {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--amber-dim);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+  font-size: 12px;
+}
+
+.winner-actions {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reward-type-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.type-cash {
+  background: var(--emerald-dim);
+  color: #6ee7b7;
+}
+
+.type-travel {
+  background: rgba(6, 182, 212, 0.16);
+  color: #67e8f9;
+}
+
+.type-points {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+.log-btn {
+  border: none;
+  background: var(--emerald);
+  color: #052e16;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.log-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Ranked backups */
+.ranked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rank-item {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.rank-item.unsupported {
+  opacity: 0.52;
+}
+
+.rank-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.rank-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rank-net {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.rank-val {
+  text-align: right;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.rank-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rank-warn {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #fbbf24;
+}
+
+/* Cheat Sheet */
+.cheat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cheat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--emerald);
+  border-radius: 14px;
+  padding: 13px;
+}
+
+.cheat-card.accent-cyan { border-left-color: var(--cyan); }
+.cheat-card.accent-blue { border-left-color: var(--blue); }
+.cheat-card.accent-amber { border-left-color: var(--amber); }
+.cheat-card.accent-rose { border-left-color: var(--rose); }
+
+.cheat-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.cheat-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.cheat-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.cheat-alt {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #94a3b8;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.cheat-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.cheat-list li {
+  margin-bottom: 5px;
+}
+
+/* Setup & Caps */
+.setup-subblock {
+  margin-top: 14px;
+}
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.pack-btn {
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pack-btn.active {
+  border-color: var(--emerald);
+  background: var(--emerald-dim);
+}
+
+.pack-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.pack-merchants {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  margin-top: 2px;
+  accent-color: var(--emerald);
+}
+
+.btn-group-sm {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-ghost {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.caps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cap-row {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.cap-bar-bg {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin: 7px 0 4px;
+}
+
+.cap-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), var(--cyan));
+}
+
+.cap-bar-fill.full {
+  background: var(--rose);
+}
+
+.cap-edit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cap-input {
+  width: 82px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 4px 6px;
+  font-size: 12px;
+  text-align: right;
+}
+
+.phone-steps {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.phone-steps li {
+  margin-bottom: 6px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(17, 24, 39, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  z-index: 30;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  color: #6ee7b7;
+  background: var(--emerald-dim);
+}
+
+.nav-icon {
+  font-size: 17px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid var(--emerald);
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 50;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">₹%</div>
+        <div>
+          <h1>CardWise</h1>
+          <p class="subtitle">6-Card Instant Checkout Optimizer</p>
+        </div>
+      </div>
+      <button id="installBtn" class="install-btn hidden" type="button">Install App</button>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: RECOMMEND -->
+      <section id="tab-recommend" class="tab-panel active">
+        <!-- Payment Mode -->
+        <div class="card-block">
+          <div class="row-between">
+            <span class="section-label">1. How are you paying?</span>
+            <label class="toggle-pill" title="Prioritize direct cash/CashPoints over Scapia Travel Coins">
+              <input type="checkbox" id="pureCashToggle" />
+              <span>Pure Cash Only</span>
+            </label>
+          </div>
+          <div class="segmented" role="group" aria-label="Payment Mode">
+            <button type="button" class="seg-btn active" data-mode="pos">💳 Card Swipe / Tap</button>
+            <button type="button" class="seg-btn" data-mode="upi">📱 UPI QR Scan</button>
+            <button type="button" class="seg-btn" data-mode="online">🌐 Online / App</button>
+          </div>
+        </div>
+
+        <!-- Amount -->
+        <div class="card-block">
+          <div class="row-between">
+            <label for="amountInput" class="section-label">2. Bill Amount (₹)</label>
+            <span id="amountHint" class="mini-hint"></span>
+          </div>
+          <div class="amount-row">
+            <span class="rupee-prefix">₹</span>
+            <input id="amountInput" type="number" inputmode="numeric" min="0" step="1" value="1500" placeholder="Enter amount" />
+            <button id="clearAmountBtn" class="clear-btn" type="button" aria-label="Clear amount">✕</button>
+          </div>
+          <div class="quick-amounts">
+            <button type="button" class="chip amt-chip" data-amt="250">₹250</button>
+            <button type="button" class="chip amt-chip" data-amt="500">₹500</button>
+            <button type="button" class="chip amt-chip active" data-amt="1500">₹1,500</button>
+            <button type="button" class="chip amt-chip" data-amt="5000">₹5,000</button>
+            <button type="button" class="chip amt-chip" data-amt="15000">₹15,000</button>
+          </div>
+        </div>
+
+        <!-- Category / Store -->
+        <div class="card-block">
+          <div class="row-between">
+            <span class="section-label">3. Shop, Mall or Brand</span>
+            <span id="activePackBadge" class="mini-pill"></span>
+          </div>
+          <input id="categorySearch" type="search" class="search-input" placeholder="Search store/category (e.g. Croma, Mall, PVR, Fuel)..." />
+          <div id="categoryContainer" class="category-groups"></div>
+        </div>
+
+        <!-- Winner Banner -->
+        <div id="winnerBox" class="winner-card" aria-live="polite"></div>
+
+        <!-- Other Ranked Cards -->
+        <div class="card-block">
+          <div class="row-between">
+            <span class="section-label">Other Cards Ranked (Backup Options)</span>
+            <span id="preferenceIndicator" class="mini-hint"></span>
+          </div>
+          <div id="rankedList" class="ranked-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CHEAT SHEET -->
+      <section id="tab-cheatsheet" class="tab-panel">
+        <div class="card-block">
+          <h2>Quick Mall &amp; Shop Playbook</h2>
+          <p class="muted">Zero-typing reference when you're standing at the billing counter.</p>
+        </div>
+
+        <div class="cheat-grid">
+          <div class="cheat-card accent-emerald">
+            <div class="cheat-tag">MALLS &amp; SHOPS (CARD SWIPE / TAP)</div>
+            <h3>1. Scapia BOB (Visa) — 2.0% Travel</h3>
+            <p>Best overall offline return (10 Scapia Coins/₹100 = ₹2/₹100 on flights/hotels, min ₹20, uncapped). Also builds your ₹20k cycle lounge unlock.</p>
+            <div class="cheat-alt">Want real cash instead? Use <strong>Flipkart Axis (1% unlimited)</strong> or <strong>HDFC Pixel Play Visa (1%)</strong>.</div>
+          </div>
+
+          <div class="cheat-card accent-cyan">
+            <div class="cheat-tag">KIRANA / SMALL SHOPS (UPI QR &lt; ₹500)</div>
+            <h3>1. HDFC Pixel Play (RuPay) — 1.0% Cash</h3>
+            <p><strong>NEVER use Scapia RuPay under ₹500</strong> — it gives 0% below ₹500! Pixel Play RuPay gives 1% (up to ₹500/mo).</p>
+            <div class="cheat-alt">Backup if ₹500 cap hit: <strong>IndusInd Platinum RuPay (0.70%)</strong> &gt; <strong>ICICI Coral RuPay (0.50%)</strong>.</div>
+          </div>
+
+          <div class="cheat-card accent-blue">
+            <div class="cheat-tag">UPI QR SCAN (₹500 &amp; ABOVE)</div>
+            <h3>1. HDFC Pixel Play RuPay (1% Cash) or Scapia RuPay (1% Travel)</h3>
+            <p>Use <strong>Pixel Play RuPay</strong> first for ₹500/mo real CashPoints, then switch to <strong>Scapia BOB RuPay</strong> (uncapped 1% on ₹500+).</p>
+          </div>
+
+          <div class="cheat-card accent-amber">
+            <div class="cheat-tag">HIGH-REWARD BRANDS (CHECK FIRST!)</div>
+            <ul class="cheat-list">
+              <li><strong>Myntra:</strong> Flipkart Axis (<strong>7.5%</strong>, ₹4k/qtr cap) &gt; Pixel Play Fashion pack (5%)</li>
+              <li><strong>Flipkart / Cleartrip:</strong> Flipkart Axis (<strong>5%</strong>, ₹4k/qtr cap)</li>
+              <li><strong>PVR / Swiggy / Uber:</strong> Flipkart Axis (<strong>4% Unlimited</strong>)</li>
+              <li><strong>Croma / Reliance Digital / Smart Bazaar / Zomato / Blinkit / Nykaa / BMS / MMT:</strong> <strong>5%</strong> if inside your 2 chosen HDFC Pixel Play packs!</li>
+              <li><strong>Amazon:</strong> <strong>3%</strong> on HDFC Pixel Play (if chosen as 3% e-com platform)</li>
+            </ul>
+          </div>
+
+          <div class="cheat-card accent-rose">
+            <div class="cheat-tag">TRAPS &amp; 0% EXCLUSIONS</div>
+            <ul class="cheat-list">
+              <li><strong>Fuel:</strong> All 6 cards give <strong>0% rewards</strong>. Use Pixel Play or IndusInd (₹400–₹4,000) only for 1% surcharge waiver.</li>
+              <li><strong>Gold / Jewelry:</strong> Flipkart Axis gives <strong>0%</strong>. Use Scapia Visa (check store MCC) or Pixel Play Visa (1%, no EMI).</li>
+              <li><strong>Utilities / Insurance / Education / Rent:</strong> Flipkart Axis gives <strong>0%</strong>! Use Scapia Visa (2% utilities up to ₹20k/mo) or Pixel Play (1% cash; insurance capped 2k pts/mo).</li>
+              <li><strong>Redemption Fees:</strong> ICICI Coral (₹99+GST) &amp; IndusInd (~₹100) charge fees per redemption — redeem in bulk!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SETUP & CAPS -->
+      <section id="tab-setup" class="tab-panel">
+        <div class="card-block">
+          <h2>HDFC Pixel Play Setup</h2>
+          <p class="muted">Pick your exact 2 active 5% packs and 1 e-commerce platform so recommendations match your card.</p>
+
+          <div class="setup-subblock">
+            <span class="section-label">Your 2 Chosen 5% Packs (<span id="packCountLabel">2/2</span>)</span>
+            <div id="pixelPacksContainer" class="pack-grid"></div>
+          </div>
+
+          <div class="setup-subblock">
+            <span class="section-label">Your Chosen 3% E-Commerce Platform</span>
+            <div id="pixelEcomContainer" class="segmented"></div>
+          </div>
+
+          <div class="setup-subblock">
+            <label class="checkbox-row">
+              <input type="checkbox" id="kotakAbove2LToggle" />
+              <span>Kotak League: Already crossed ₹2,00,000 annual spend (unlocks 8 RP/₹150 on all spends)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <div class="row-between">
+            <h2>Monthly &amp; Quarterly Cap Tracker</h2>
+            <div class="btn-group-sm">
+              <button id="resetMonthlyBtn" type="button" class="btn-ghost">Reset Month</button>
+              <button id="resetQuarterlyBtn" type="button" class="btn-ghost">Reset Qtr</button>
+            </div>
+          </div>
+          <p class="muted">Tap "Log This Spend" after a payment on the Recommend tab, or adjust manually below.</p>
+          <div id="capsContainer" class="caps-list"></div>
+        </div>
+
+        <div class="card-block">
+          <h2>Put CardWise on Your Phone</h2>
+          <ol class="phone-steps">
+            <li><strong>Best (Installable App + Offline):</strong> Host this folder free on <em>Netlify Drop</em> or <em>GitHub Pages</em>, open the URL in Chrome (Android) or Safari (iOS), and tap <strong>Add to Home Screen</strong>.</li>
+            <li><strong>Instant (Zero Hosting):</strong> Send <code>cardwise-portable.html</code> to your phone (WhatsApp/Drive) and open it directly in Chrome/Browser!</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-btn active" data-tab="recommend">
+        <span class="nav-icon">⚡</span>
+        <span>Recommend</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cheatsheet">
+        <span class="nav-icon">📋</span>
+        <span>Cheat Sheet</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="setup">
+        <span class="nav-icon">⚙️</span>
+        <span>Cards &amp; Caps</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.CardWiseEngine = factory();
+  }
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const PIXEL_PACKS = [
+    {
+      id: 'dining',
+      label: 'Dining & Entertainment',
+      merchantsLabel: 'Zomato, BookMyShow',
+      categories: ['zomato', 'bms']
+    },
+    {
+      id: 'travel',
+      label: 'Travel',
+      merchantsLabel: 'MakeMyTrip, Uber',
+      categories: ['makemytrip', 'uber']
+    },
+    {
+      id: 'grocery',
+      label: 'Grocery',
+      merchantsLabel: 'Blinkit, Reliance Smart Bazaar',
+      categories: ['blinkit', 'smart_bazaar']
+    },
+    {
+      id: 'electronics',
+      label: 'Electronics',
+      merchantsLabel: 'Croma, Reliance Digital',
+      categories: ['croma', 'reliance_digital']
+    },
+    {
+      id: 'fashion',
+      label: 'Fashion',
+      merchantsLabel: 'Nykaa, Myntra',
+      categories: ['nykaa', 'myntra']
+    }
+  ];
+
+  const PIXEL_ECOM_CHOICES = [
+    { id: 'amazon', label: 'Amazon' },
+    { id: 'flipkart', label: 'Flipkart' },
+    { id: 'payzapp', label: 'PayZapp' }
+  ];
+
+  const CATEGORIES = [
+    // Everyday Shops & Malls
+    { id: 'general_mall', label: 'Shop / Mall / Apparel', group: 'Shops & Malls', icon: '🛍️', hint: 'Retail stores, clothing, footwear, local shops' },
+    { id: 'dining', label: 'Restaurant / Cafe / Food Court', group: 'Shops & Malls', icon: '🍽️', hint: 'Dine-in, cafes, mall food courts' },
+    { id: 'grocery', label: 'Supermarket / Kirana / Grocery', group: 'Shops & Malls', icon: '🛒', hint: 'DMart, local kirana, supermarkets' },
+    { id: 'electronics', label: 'Electronics Store (General)', group: 'Shops & Malls', icon: '📱', hint: 'Mobile/laptop shops (other than Croma/Reliance)' },
+    { id: 'pharmacy', label: 'Pharmacy / Clinic / Health', group: 'Shops & Malls', icon: '💊', hint: 'Medical stores, hospitals, diagnostics' },
+    { id: 'jewelry', label: 'Gold / Jewelry', group: 'Shops & Malls', icon: '💍', hint: 'Tanishq, Kalyan, local jewelers' },
+
+    // Popular Mall & App Brands
+    { id: 'croma', label: 'Croma', group: 'Specific Brands', icon: '🔌', hint: 'Croma store or croma.com' },
+    { id: 'reliance_digital', label: 'Reliance Digital', group: 'Specific Brands', icon: '💻', hint: 'Reliance Digital store/online' },
+    { id: 'smart_bazaar', label: 'Reliance Smart Bazaar', group: 'Specific Brands', icon: '🧺', hint: 'Smart Bazaar supermarket' },
+    { id: 'pvr', label: 'PVR / INOX Movies', group: 'Specific Brands', icon: '🎬', hint: 'PVR cinemas & app' },
+    { id: 'zomato', label: 'Zomato', group: 'Specific Brands', icon: '🍔', hint: 'Zomato food / dining' },
+    { id: 'swiggy', label: 'Swiggy', group: 'Specific Brands', icon: '🛵', hint: 'Swiggy food / Instamart' },
+    { id: 'uber', label: 'Uber', group: 'Specific Brands', icon: '🚕', hint: 'Uber rides' },
+    { id: 'bms', label: 'BookMyShow', group: 'Specific Brands', icon: '🎟️', hint: 'Movies & events' },
+    { id: 'blinkit', label: 'Blinkit', group: 'Specific Brands', icon: '⚡', hint: 'Quick grocery' },
+    { id: 'nykaa', label: 'Nykaa', group: 'Specific Brands', icon: '💄', hint: 'Beauty & fashion' },
+    { id: 'myntra', label: 'Myntra', group: 'Specific Brands', icon: '👗', hint: 'Fashion online' },
+    { id: 'flipkart', label: 'Flipkart', group: 'Specific Brands', icon: '📦', hint: 'Flipkart shopping' },
+    { id: 'amazon', label: 'Amazon', group: 'Specific Brands', icon: '🛒', hint: 'Amazon India' },
+    { id: 'cleartrip', label: 'Cleartrip', group: 'Specific Brands', icon: '✈️', hint: 'Flights & hotels' },
+    { id: 'makemytrip', label: 'MakeMyTrip', group: 'Specific Brands', icon: '🧳', hint: 'Travel bookings' },
+    { id: 'scapia_travel', label: 'Scapia App Travel', group: 'Specific Brands', icon: '🛫', hint: 'Flights, hotels, trains on Scapia app' },
+
+    // Bills & Special
+    { id: 'fuel', label: 'Fuel / Petrol Pump', group: 'Bills & Special', icon: '⛽', hint: 'Petrol, diesel, CNG' },
+    { id: 'utility', label: 'Utility / Electricity / WiFi / Mobile', group: 'Bills & Special', icon: '💡', hint: 'Bills & recharges' },
+    { id: 'insurance', label: 'Insurance Premium', group: 'Bills & Special', icon: '🛡️', hint: 'Life, health, vehicle insurance' },
+    { id: 'education', label: 'School / College / Education', group: 'Bills & Special', icon: '🎓', hint: 'Fees & coaching' },
+    { id: 'rent', label: 'Rent / Govt / Tax / Wallet', group: 'Bills & Special', icon: '🏛️', hint: 'Rent, municipal/govt, wallet load' }
+  ];
+
+  const DEFAULT_STATE = {
+    pixelPacks: ['electronics', 'dining'],
+    pixelEcom: 'amazon',
+    preferPureCash: false,
+    kotakAbove2L: false,
+    usage: {
+      pixelPackPtsUsed: 0,       // max 500/mo
+      pixelEcomPtsUsed: 0,       // max 500/mo
+      pixelUpiPtsUsed: 0,        // max 500/mo
+      pixelInsurancePtsUsed: 0,  // max 2000/mo
+      flipkartAxisMyntraCbUsed: 0,   // max 4000/qtr
+      flipkartAxisFlipkartCbUsed: 0, // max 4000/qtr
+      flipkartAxisCleartripCbUsed: 0,// max 4000/qtr
+      scapiaUtilitySpendUsed: 0,     // max 20000/mo
+      scapiaCycleSpend: 0            // 20000/cycle for lounge
+    }
+  };
+
+  function mergeState(partial) {
+    const p = partial || {};
+    return {
+      pixelPacks: Array.isArray(p.pixelPacks) && p.pixelPacks.length > 0 ? p.pixelPacks.slice(0, 2) : DEFAULT_STATE.pixelPacks.slice(),
+      pixelEcom: p.pixelEcom || DEFAULT_STATE.pixelEcom,
+      preferPureCash: Boolean(p.preferPureCash),
+      kotakAbove2L: Boolean(p.kotakAbove2L),
+      usage: Object.assign({}, DEFAULT_STATE.usage, p.usage || {})
+    };
+  }
+
+  function isPixelPackCategory(category, pixelPacks) {
+    for (const packId of pixelPacks) {
+      const pack = PIXEL_PACKS.find((x) => x.id === packId);
+      if (pack && pack.categories.includes(category)) {
+        return pack;
+      }
+    }
+    return null;
+  }
+
+  function roundMoney(val) {
+    return Math.round(val * 100) / 100;
+  }
+
+  /**
+   * Evaluate all cards for a given payment context.
+   * @param {Object} input
+   * @param {'pos'|'upi'|'online'} input.mode
+   * @param {string} input.category
+   * @param {number} input.amount
+   * @param {Object} state
+   */
+  function recommendCards(input, rawState) {
+    const state = mergeState(rawState);
+    const mode = input.mode || 'pos';
+    const category = input.category || 'general_mall';
+    const amount = Math.max(0, Number(input.amount) || 0);
+    const results = [];
+
+    // 1. SCAPIA BOB (VISA)
+    {
+      const supported = mode !== 'upi';
+      const excluded = ['fuel', 'rent', 'insurance', 'education'].includes(category);
+      let ratePct = 0;
+      let rewardValue = 0;
+      let rewardLabel = 'Travel Coins';
+      let reason = '';
+      let warning = '';
+
+      if (!supported) {
+        reason = 'Visa variant cannot be scanned on UPI QR codes.';
+      } else if (excluded) {
+        reason = 'Excluded category on Scapia BOB (0 Scapia Coins).';
+      } else if (amount > 0 && amount < 20) {
+        reason = 'Minimum ₹20 transaction required to earn Scapia Coins.';
+      } else if (category === 'scapia_travel') {
+        ratePct = 4.0;
+        rewardValue = roundMoney(amount * 0.04);
+        reason = '20 Scapia Coins/₹100 (4% travel value) on Scapia App bookings — no cap.';
+      } else if (category === 'utility') {
+        const rem = Math.max(0, 20000 - state.usage.scapiaUtilitySpendUsed);
+        const eligibleAmt = Math.min(amount, rem);
+        rewardValue = roundMoney(eligibleAmt * 0.02);
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (rem > 0 ? 2.0 : 0);
+        reason = '10 Scapia Coins/₹100 (2% travel value) on utilities up to ₹20,000/month.';
+        if (amount > rem) {
+          warning = `Utility ₹20,000/mo cap hit (₹${Math.round(rem)} eligible left).`;
+        }
+      } else {
+        ratePct = 2.0;
+        rewardValue = roundMoney(amount * 0.02);
+        reason = '10 Scapia Coins/₹100 (2% travel value) on all POS/online retail — uncapped.';
+        if (category === 'jewelry') {
+          warning = 'Verify jeweler MCC — some gold/jewelry MCCs may be excluded.';
+        }
+      }
+
+      if (supported && !excluded && ratePct > 0 && state.usage.scapiaCycleSpend < 20000) {
+        const needed = Math.max(0, 20000 - state.usage.scapiaCycleSpend);
+        warning = (warning ? warning + ' ' : '') + `Also counts toward ₹20k lounge unlock (₹${needed.toLocaleString('en-IN')} to go).`;
+      }
+
+      results.push({
+        id: 'scapia-visa',
+        name: 'Scapia BOB',
+        network: 'Visa',
+        rewardType: 'travel',
+        rewardBadge: 'Travel Coins',
+        supported,
+        excluded,
+        ratePct,
+        rewardValue,
+        reason,
+        warning,
+        score: computeScore(supported, ratePct, rewardValue, 'travel', state.preferPureCash)
+      });
+    }
+
+    // 2. SCAPIA BOB (RUPAY)
+    {
+      const supported = true; // RuPay works on UPI, POS, and online
+      const excluded = ['fuel', 'rent', 'insurance', 'education'].includes(category);
+      let ratePct = 0;
+      let rewardValue = 0;
+      let reason = '';
+      let warning = '';
+
+      if (excluded) {
+        reason = 'Excluded category on Scapia BOB (0 Scapia Coins).';
+      } else if (amount > 0 && amount < 500) {
+        reason = 'TRAP: Scapia RuPay earns 0 Coins below ₹500 per transaction!';
+        warning = 'Requires ₹500+ on RuPay/UPI.';
+      } else if (category === 'scapia_travel') {
+        ratePct = 4.0;
+        rewardValue = roundMoney(amount * 0.04);
+        reason = '20 Scapia Coins/₹100 (4% travel value) in Scapia App.';
+      } else if (category === 'utility') {
+        const rem = Math.max(0, 20000 - state.usage.scapiaUtilitySpendUsed);
+        const eligibleAmt = Math.min(amount, rem);
+        rewardValue = roundMoney(eligibleAmt * 0.01);
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (rem > 0 ? 1.0 : 0);
+        reason = '5 Scapia Coins/₹100 (1% travel value) on ₹500+ utilities up to ₹20,000/mo.';
+        if (amount > rem) {
+          warning = `Utility ₹20,000/mo cap hit (₹${Math.round(rem)} eligible left).`;
+        }
+      } else {
+        ratePct = 1.0;
+        rewardValue = roundMoney(amount * 0.01);
+        reason = '5 Scapia Coins/₹100 (1% travel value) on ₹500+ UPI & RuPay spends — uncapped.';
+        if (mode !== 'upi') {
+          warning = 'Use your Scapia Visa instead for 2% (double) on card swipe/online!';
+        }
+      }
+
+      results.push({
+        id: 'scapia-rupay',
+        name: 'Scapia BOB',
+        network: 'RuPay (UPI)',
+        rewardType: 'travel',
+        rewardBadge: 'Travel Coins',
+        supported,
+        excluded,
+        ratePct,
+        rewardValue,
+        reason,
+        warning,
+        score: computeScore(supported, ratePct, rewardValue, 'travel', state.preferPureCash)
+      });
+    }
+
+    // 3. FLIPKART AXIS BANK
+    {
+      const supported = mode !== 'upi';
+      const excluded = ['fuel', 'rent', 'utility', 'insurance', 'education', 'jewelry'].includes(category);
+      let ratePct = 0;
+      let rewardValue = 0;
+      let reason = '';
+      let warning = '';
+
+      if (!supported) {
+        reason = 'Visa/Mastercard — cannot be used for UPI QR scan.';
+      } else if (excluded) {
+        reason = category === 'jewelry'
+          ? 'Excluded: Gold & jewelry earn 0% cashback on Flipkart Axis.'
+          : 'Excluded category on Flipkart Axis (0% cashback).';
+      } else if (category === 'myntra') {
+        const remCb = Math.max(0, 4000 - state.usage.flipkartAxisMyntraCbUsed);
+        const rawCb = amount * 0.075;
+        rewardValue = roundMoney(Math.min(rawCb, remCb));
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (remCb > 0 ? 7.5 : 0);
+        reason = '7.5% real statement cashback on Myntra (capped at ₹4,000/quarter).';
+        if (rawCb > remCb) {
+          warning = `Quarterly ₹4,000 Myntra cap reached (₹${Math.round(remCb)} left).`;
+        }
+      } else if (category === 'flipkart') {
+        const remCb = Math.max(0, 4000 - state.usage.flipkartAxisFlipkartCbUsed);
+        const rawCb = amount * 0.05;
+        rewardValue = roundMoney(Math.min(rawCb, remCb));
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (remCb > 0 ? 5.0 : 0);
+        reason = '5% real statement cashback on Flipkart (capped at ₹4,000/quarter).';
+        if (rawCb > remCb) {
+          warning = `Quarterly ₹4,000 Flipkart cap reached (₹${Math.round(remCb)} left).`;
+        }
+      } else if (category === 'cleartrip') {
+        const remCb = Math.max(0, 4000 - state.usage.flipkartAxisCleartripCbUsed);
+        const rawCb = amount * 0.05;
+        rewardValue = roundMoney(Math.min(rawCb, remCb));
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (remCb > 0 ? 5.0 : 0);
+        reason = '5% real statement cashback on Cleartrip (capped at ₹4,000/quarter).';
+        if (rawCb > remCb) {
+          warning = `Quarterly ₹4,000 Cleartrip cap reached (₹${Math.round(remCb)} left).`;
+        }
+      } else if (['swiggy', 'uber', 'pvr'].includes(category)) {
+        ratePct = 4.0;
+        rewardValue = roundMoney(amount * 0.04);
+        reason = '4% UNLIMITED statement cashback on preferred partner (Swiggy/Uber/PVR).';
+      } else {
+        ratePct = 1.0;
+        rewardValue = roundMoney(amount * 0.01);
+        reason = '1% UNLIMITED direct statement cashback on offline shops & general retail.';
+      }
+
+      results.push({
+        id: 'flipkart-axis',
+        name: 'Flipkart Axis Bank',
+        network: 'Visa / MC',
+        rewardType: 'cash',
+        rewardBadge: 'Statement Cash',
+        supported,
+        excluded,
+        ratePct,
+        rewardValue,
+        reason,
+        warning,
+        score: computeScore(supported, ratePct, rewardValue, 'cash', state.preferPureCash)
+      });
+    }
+
+    // 4. HDFC PIXEL PLAY (VISA for POS/Online, RUPAY for UPI)
+    {
+      const isUpi = mode === 'upi';
+      const excluded = ['fuel', 'rent'].includes(category);
+      const packMatch = isPixelPackCategory(category, state.pixelPacks);
+      const ecomMatch = category === state.pixelEcom;
+      let ratePct = 0;
+      let rewardValue = 0;
+      let reason = '';
+      let warning = '';
+
+      if (excluded) {
+        reason = category === 'fuel'
+          ? '0% CashPoints on fuel (only 1% fuel surcharge waiver applies).'
+          : 'Excluded category on HDFC Pixel Play (0% CashPoints).';
+      } else if (isUpi) {
+        const remPts = Math.max(0, 500 - state.usage.pixelUpiPtsUsed);
+        const rawPts = amount * 0.01;
+        rewardValue = roundMoney(Math.min(rawPts, remPts));
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (remPts > 0 ? 1.0 : 0);
+        reason = '1% CashPoints (₹1/pt via PayZapp) on RuPay UPI spends, capped at ₹500/month.';
+        if (packMatch) {
+          warning = `Tip: Paying via card/online at ${packMatch.merchantsLabel} earns 5% instead of 1% UPI!`;
+        } else if (rawPts > remPts) {
+          warning = `Monthly ₹500 UPI CashPoints cap reached (₹${Math.round(remPts)} left).`;
+        }
+      } else if (packMatch) {
+        const remPts = Math.max(0, 500 - state.usage.pixelPackPtsUsed);
+        const raw5 = amount * 0.05;
+        if (raw5 <= remPts) {
+          rewardValue = roundMoney(raw5);
+          ratePct = 5.0;
+        } else {
+          const overflowAmt = Math.max(0, amount - (remPts / 0.05));
+          rewardValue = roundMoney(remPts + overflowAmt * 0.01);
+          ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (remPts > 0 ? 5.0 : 1.0);
+          warning = `5% Pack cap (500 pts/mo) partially/fully used — ₹${Math.round(remPts)} at 5%, rest at 1% base.`;
+        }
+        reason = `5% CashPoints via your selected "${packMatch.label}" pack (500 pts/mo combined cap).`;
+      } else if (ecomMatch) {
+        const remPts = Math.max(0, 500 - state.usage.pixelEcomPtsUsed);
+        const raw3 = amount * 0.03;
+        if (raw3 <= remPts) {
+          rewardValue = roundMoney(raw3);
+          ratePct = 3.0;
+        } else {
+          const overflowAmt = Math.max(0, amount - (remPts / 0.03));
+          rewardValue = roundMoney(remPts + overflowAmt * 0.01);
+          ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (remPts > 0 ? 3.0 : 1.0);
+          warning = `3% E-com cap (500 pts/mo) partially/fully used — excess earns 1%.`;
+        }
+        reason = `3% CashPoints on your chosen platform (${state.pixelEcom.toUpperCase()}), 500 pts/mo cap.`;
+      } else if (category === 'insurance') {
+        const remPts = Math.max(0, 2000 - state.usage.pixelInsurancePtsUsed);
+        const rawPts = amount * 0.01;
+        rewardValue = roundMoney(Math.min(rawPts, remPts));
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : (remPts > 0 ? 1.0 : 0);
+        reason = '1% CashPoints on insurance (capped at 2,000 CashPoints/month).';
+        if (rawPts > remPts) {
+          warning = `Monthly 2,000 pts insurance cap hit.`;
+        }
+      } else {
+        ratePct = 1.0;
+        rewardValue = roundMoney(amount * 0.01);
+        reason = '1% CashPoints (₹1/pt via PayZapp) on general retail & utilities.';
+        if (category === 'jewelry') {
+          warning = 'Note: Gold/jewelry transactions cannot be converted to Pay in Parts EMI.';
+        }
+      }
+
+      results.push({
+        id: isUpi ? 'pixel-rupay' : 'pixel-visa',
+        name: 'HDFC Pixel Play',
+        network: isUpi ? 'RuPay (UPI)' : 'Visa',
+        rewardType: 'cash',
+        rewardBadge: 'CashPoints (₹1)',
+        supported: true,
+        excluded,
+        ratePct,
+        rewardValue,
+        reason,
+        warning,
+        score: computeScore(true, ratePct, rewardValue, 'cash', state.preferPureCash)
+      });
+    }
+
+    // 5. INDUSIND PLATINUM RUPAY
+    {
+      const supported = true;
+      const excluded = category === 'fuel';
+      const isSpecial = ['utility', 'insurance', 'education', 'rent'].includes(category);
+      let ratePct = 0;
+      let rewardValue = 0;
+      let reason = '';
+      let warning = '';
+
+      if (excluded) {
+        reason = '0% points on fuel (1% surcharge waiver on ₹400–₹4,000 only).';
+      } else {
+        const ptsPer100 = isSpecial ? 0.7 : (mode === 'upi' ? 2 : 1);
+        const ptsEarned = Math.floor(amount / 100) * ptsPer100;
+        rewardValue = roundMoney(ptsEarned * 0.35);
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : roundMoney(ptsPer100 * 0.35);
+        if (amount > 0 && amount < 100) {
+          reason = 'Earns 0 points under ₹100 (points awarded per full ₹100 spent).';
+        } else if (isSpecial) {
+          reason = '0.7 RP/₹100 (≈0.25% value at ₹0.35/pt) on utilities/insurance/govt/edu.';
+        } else if (mode === 'upi') {
+          reason = '2 RP/₹100 (≈0.70% value at ₹0.35/pt) on UPI QR spends.';
+        } else {
+          reason = '1 RP/₹100 (≈0.35% value at ₹0.35/pt) on non-UPI POS/online spends.';
+        }
+        warning = 'Note: ~₹100 redemption fee applies when redeeming IndusInd points.';
+      }
+
+      results.push({
+        id: 'indusind-rupay',
+        name: 'IndusInd Platinum',
+        network: 'RuPay (UPI)',
+        rewardType: 'points',
+        rewardBadge: 'Points (₹0.35)',
+        supported,
+        excluded,
+        ratePct,
+        rewardValue,
+        reason,
+        warning,
+        score: computeScore(supported, ratePct, rewardValue, 'points', state.preferPureCash)
+      });
+    }
+
+    // 6. ICICI CORAL RUPAY
+    {
+      const supported = true;
+      const excluded = ['fuel', 'rent'].includes(category);
+      const isReduced = ['utility', 'insurance'].includes(category);
+      let ratePct = 0;
+      let rewardValue = 0;
+      let reason = '';
+      let warning = '';
+
+      if (excluded) {
+        reason = 'Excluded category on ICICI Coral RuPay (0 points).';
+      } else {
+        const ptsPer100 = isReduced ? 1 : 2;
+        const ptsEarned = Math.floor(amount / 100) * ptsPer100;
+        rewardValue = roundMoney(ptsEarned * 0.25);
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : roundMoney(ptsPer100 * 0.25);
+        if (amount > 0 && amount < 100) {
+          reason = 'Earns 0 points under ₹100 (points awarded per full ₹100 spent).';
+        } else if (isReduced) {
+          reason = '1 RP/₹100 (≈0.25% value at ₹0.25/pt) on utility & insurance.';
+        } else {
+          reason = '2 RP/₹100 (≈0.50% value at ₹0.25/pt) on UPI & retail spends.';
+        }
+        warning = 'Note: ₹99 + GST redemption fee per redemption — accumulate points first.';
+      }
+
+      results.push({
+        id: 'icici-coral-rupay',
+        name: 'ICICI Coral',
+        network: 'RuPay (UPI)',
+        rewardType: 'points',
+        rewardBadge: 'Points (₹0.25)',
+        supported,
+        excluded,
+        ratePct,
+        rewardValue,
+        reason,
+        warning,
+        score: computeScore(supported, ratePct, rewardValue, 'points', state.preferPureCash)
+      });
+    }
+
+    // 7. KOTAK LEAGUE VISA
+    {
+      const supported = mode !== 'upi';
+      const excluded = ['fuel', 'rent'].includes(category);
+      const isAccel = state.kotakAbove2L || [
+        'electronics', 'croma', 'reliance_digital', 'smart_bazaar',
+        'makemytrip', 'cleartrip', 'scapia_travel'
+      ].includes(category);
+      let ratePct = 0;
+      let rewardValue = 0;
+      let reason = '';
+      let warning = '';
+
+      if (!supported) {
+        reason = 'Visa card — cannot be used for UPI QR scan.';
+      } else if (excluded) {
+        reason = 'Excluded category on Kotak League Visa (0 points).';
+      } else {
+        const ptsPer150 = isAccel ? 8 : 4;
+        const ptsEarned = Math.floor(amount / 150) * ptsPer150;
+        const ptValue = state.preferPureCash ? 0.07 : 0.10;
+        rewardValue = roundMoney(ptsEarned * ptValue);
+        ratePct = amount > 0 ? roundMoney((rewardValue / amount) * 100) : roundMoney((ptsPer150 / 150) * ptValue * 100);
+        if (amount > 0 && amount < 150) {
+          reason = 'Earns 0 points under ₹150 (points awarded per full ₹150 spent).';
+        } else if (isAccel) {
+          reason = `8 RP/₹150 (${state.preferPureCash ? '0.37% cash' : '0.53% vouchers'}) on accelerated category.`;
+        } else {
+          reason = `4 RP/₹150 (${state.preferPureCash ? '0.19% cash' : '0.27% vouchers'}) on base spends.`;
+        }
+        warning = 'Redeem via Kotak Rewards vouchers (₹0.10/pt) rather than cash (₹0.07/pt).';
+      }
+
+      results.push({
+        id: 'kotak-league',
+        name: 'Kotak League',
+        network: 'Visa',
+        rewardType: 'points',
+        rewardBadge: state.preferPureCash ? 'Points (₹0.07)' : 'Vouchers (₹0.10)',
+        supported,
+        excluded,
+        ratePct,
+        rewardValue,
+        reason,
+        warning,
+        score: computeScore(supported, ratePct, rewardValue, 'points', state.preferPureCash)
+      });
+    }
+
+    // Sort highest score first; break ties by cash > travel > points, then unlimited > capped
+    results.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      const tier = { cash: 3, travel: 2, points: 1 };
+      return (tier[b.rewardType] || 0) - (tier[a.rewardType] || 0);
+    });
+
+    return {
+      mode,
+      category,
+      amount,
+      preferPureCash: state.preferPureCash,
+      winner: results[0],
+      ranked: results
+    };
+  }
+
+  function computeScore(supported, ratePct, rewardValue, rewardType, preferPureCash) {
+    if (!supported) return -1000;
+    let base = rewardValue > 0 ? rewardValue : ratePct;
+    if (ratePct === 0) return 0;
+    if (preferPureCash) {
+      if (rewardType === 'cash') base += 10000; // Prioritize real cash/CashPoints over travel coins/points
+      else if (rewardType === 'travel') base += 5000;
+      else base += 1000;
+    } else {
+      // Tie-breaker bonus for real cash over points when effective value is identical
+      if (rewardType === 'cash') base += 0.02;
+      else if (rewardType === 'travel') base += 0.01;
+    }
+    return base;
+  }
+
+  return {
+    PIXEL_PACKS,
+    PIXEL_ECOM_CHOICES,
+    CATEGORIES,
+    DEFAULT_STATE,
+    mergeState,
+    recommendCards
+  };
+}));
+
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  const Engine = window.CardWiseEngine;
+  const STORAGE_KEY = 'cardwise_state_v1';
+
+  let state = loadState();
+  let currentMode = 'pos';
+  let currentCategory = 'general_mall';
+  let currentAmount = 1500;
+  let searchQuery = '';
+  let deferredInstallPrompt = null;
+
+  // DOM Elements
+  const pureCashToggle = document.getElementById('pureCashToggle');
+  const amountInput = document.getElementById('amountInput');
+  const clearAmountBtn = document.getElementById('clearAmountBtn');
+  const amountHint = document.getElementById('amountHint');
+  const categorySearch = document.getElementById('categorySearch');
+  const categoryContainer = document.getElementById('categoryContainer');
+  const activePackBadge = document.getElementById('activePackBadge');
+  const winnerBox = document.getElementById('winnerBox');
+  const rankedList = document.getElementById('rankedList');
+  const preferenceIndicator = document.getElementById('preferenceIndicator');
+  const pixelPacksContainer = document.getElementById('pixelPacksContainer');
+  const pixelEcomContainer = document.getElementById('pixelEcomContainer');
+  const packCountLabel = document.getElementById('packCountLabel');
+  const kotakAbove2LToggle = document.getElementById('kotakAbove2LToggle');
+  const capsContainer = document.getElementById('capsContainer');
+  const installBtn = document.getElementById('installBtn');
+  const toastEl = document.getElementById('toast');
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return Engine.mergeState(Engine.DEFAULT_STATE);
+      return Engine.mergeState(JSON.parse(raw));
+    } catch (e) {
+      return Engine.mergeState(Engine.DEFAULT_STATE);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage quota errors
+    }
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove('hidden');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+  }
+
+  function formatINR(num) {
+    return '₹' + Number(num || 0).toLocaleString('en-IN', {
+      minimumFractionDigits: Number.isInteger(num) ? 0 : 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function renderCategories() {
+    const groups = ['Shops & Malls', 'Specific Brands', 'Bills & Special'];
+    const q = searchQuery.trim().toLowerCase();
+    categoryContainer.innerHTML = '';
+
+    groups.forEach((groupName) => {
+      const items = Engine.CATEGORIES.filter((c) => {
+        if (c.group !== groupName) return false;
+        if (!q) return true;
+        return (
+          c.label.toLowerCase().includes(q) ||
+          c.hint.toLowerCase().includes(q) ||
+          c.id.toLowerCase().includes(q)
+        );
+      });
+      if (!items.length) return;
+
+      const wrap = document.createElement('div');
+      const title = document.createElement('div');
+      title.className = 'cat-group-title';
+      title.textContent = groupName;
+      wrap.appendChild(title);
+
+      const grid = document.createElement('div');
+      grid.className = 'cat-grid';
+      items.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-chip' + (cat.id === currentCategory ? ' active' : '');
+        btn.title = cat.hint;
+        btn.innerHTML = `<span>${cat.icon}</span><span>${cat.label}</span>`;
+        btn.addEventListener('click', () => {
+          currentCategory = cat.id;
+          // Auto-switch to online if online-only brand clicked while in POS
+          if (['flipkart', 'amazon', 'myntra', 'cleartrip', 'makemytrip', 'scapia_travel', 'blinkit', 'swiggy', 'zomato', 'bms'].includes(cat.id) && currentMode === 'pos') {
+            setMode('online');
+          }
+          renderCategories();
+          renderRecommendations();
+        });
+        grid.appendChild(btn);
+      });
+
+      wrap.appendChild(grid);
+      categoryContainer.appendChild(wrap);
+    });
+
+    const packNames = state.pixelPacks
+      .map((id) => Engine.PIXEL_PACKS.find((p) => p.id === id)?.label.split(' ')[0])
+      .filter(Boolean)
+      .join(' + ');
+    activePackBadge.textContent = `Pixel 5%: ${packNames || 'None'}`;
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('.seg-btn[data-mode]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+  }
+
+  function rewardBadgeHtml(card) {
+    const cls = card.rewardType === 'cash'
+      ? 'type-cash'
+      : (card.rewardType === 'travel' ? 'type-travel' : 'type-points');
+    return `<span class="reward-type-pill ${cls}">${card.rewardBadge}</span>`;
+  }
+
+  function renderRecommendations() {
+    const res = Engine.recommendCards({
+      mode: currentMode,
+      category: currentCategory,
+      amount: currentAmount
+    }, state);
+
+    amountHint.textContent = currentMode === 'upi' && currentAmount > 0 && currentAmount < 500
+      ? 'Below ₹500: Scapia RuPay = 0%'
+      : '';
+
+    preferenceIndicator.textContent = state.preferPureCash ? 'Sorted: Real Cash First' : 'Sorted: Highest Value First';
+
+    const w = res.winner;
+    const isZero = !w || w.ratePct === 0 || !w.supported;
+
+    winnerBox.className = 'winner-card' + (isZero ? ' zero-winner' : '');
+    winnerBox.innerHTML = `
+      <div class="winner-top">
+        <div>
+          <div class="winner-kicker">${isZero ? 'No Rewards Available Here' : '🏆 Best Card To Use Now'}</div>
+          <h2 class="winner-name">${w.name}</h2>
+          <span class="winner-network">${w.network}</span>
+        </div>
+        <div class="winner-reward-box">
+          <div class="winner-amount">${formatINR(w.rewardValue)}</div>
+          <div class="winner-rate">${w.ratePct}% effective back</div>
+        </div>
+      </div>
+      <p class="winner-reason">${w.reason}</p>
+      ${w.warning ? `<div class="winner-warning">⚠️ ${w.warning}</div>` : ''}
+      <div class="winner-actions">
+        ${rewardBadgeHtml(w)}
+        <button id="logSpendBtn" type="button" class="log-btn" ${currentAmount <= 0 || isZero ? 'disabled' : ''}>
+          + Log ${formatINR(currentAmount)} to Cap
+        </button>
+      </div>
+    `;
+
+    const logBtn = document.getElementById('logSpendBtn');
+    if (logBtn) {
+      logBtn.addEventListener('click', () => logSpendForWinner(w));
+    }
+
+    // Backups
+    rankedList.innerHTML = '';
+    res.ranked.slice(1).forEach((card, idx) => {
+      const div = document.createElement('div');
+      div.className = 'rank-item' + (!card.supported ? ' unsupported' : '');
+      div.innerHTML = `
+        <div class="rank-head">
+          <div>
+            <span class="rank-title">#${idx + 2} ${card.name}</span>
+            <span class="rank-net">(${card.network})</span>
+          </div>
+          <div class="rank-val">
+            ${card.supported ? `${formatINR(card.rewardValue)} <span class="rank-net">(${card.ratePct}%)</span>` : 'N/A'}
+          </div>
+        </div>
+        <div class="rank-sub">${card.reason}</div>
+        ${card.warning ? `<div class="rank-warn">⚠️ ${card.warning}</div>` : ''}
+      `;
+      rankedList.appendChild(div);
+    });
+  }
+
+  function logSpendForWinner(winner) {
+    if (!winner || currentAmount <= 0) return;
+    const amt = currentAmount;
+
+    if (winner.id === 'scapia-visa' || winner.id === 'scapia-rupay') {
+      state.usage.scapiaCycleSpend += amt;
+      if (currentCategory === 'utility') {
+        state.usage.scapiaUtilitySpendUsed += amt;
+      }
+    } else if (winner.id === 'flipkart-axis') {
+      if (currentCategory === 'myntra') state.usage.flipkartAxisMyntraCbUsed += Math.round(winner.rewardValue);
+      if (currentCategory === 'flipkart') state.usage.flipkartAxisFlipkartCbUsed += Math.round(winner.rewardValue);
+      if (currentCategory === 'cleartrip') state.usage.flipkartAxisCleartripCbUsed += Math.round(winner.rewardValue);
+    } else if (winner.id === 'pixel-rupay') {
+      state.usage.pixelUpiPtsUsed += Math.round(winner.rewardValue);
+    } else if (winner.id === 'pixel-visa') {
+      const isPack = state.pixelPacks.some((pid) => {
+        const p = Engine.PIXEL_PACKS.find((x) => x.id === pid);
+        return p && p.categories.includes(currentCategory);
+      });
+      if (isPack) {
+        state.usage.pixelPackPtsUsed += Math.round(Math.min(winner.rewardValue, Math.max(0, 500 - state.usage.pixelPackPtsUsed)));
+      } else if (currentCategory === state.pixelEcom) {
+        state.usage.pixelEcomPtsUsed += Math.round(Math.min(winner.rewardValue, Math.max(0, 500 - state.usage.pixelEcomPtsUsed)));
+      } else if (currentCategory === 'insurance') {
+        state.usage.pixelInsurancePtsUsed += Math.round(winner.rewardValue);
+      }
+    }
+
+    saveState();
+    renderCaps();
+    renderRecommendations();
+    showToast(`Logged ${formatINR(amt)} on ${winner.name}`);
+  }
+
+  function renderSetup() {
+    pureCashToggle.checked = state.preferPureCash;
+    kotakAbove2LToggle.checked = state.kotakAbove2L;
+    packCountLabel.textContent = `${state.pixelPacks.length}/2`;
+
+    pixelPacksContainer.innerHTML = '';
+    Engine.PIXEL_PACKS.forEach((pack) => {
+      const active = state.pixelPacks.includes(pack.id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pack-btn' + (active ? ' active' : '');
+      btn.innerHTML = `
+        <div>
+          <div class="pack-name">${pack.label}</div>
+          <div class="pack-merchants">${pack.merchantsLabel}</div>
+        </div>
+        <span>${active ? '✓ Selected' : 'Select'}</span>
+      `;
+      btn.addEventListener('click', () => {
+        if (active) {
+          if (state.pixelPacks.length === 1) {
+            showToast('Keep at least 1 pack selected');
+            return;
+          }
+          state.pixelPacks = state.pixelPacks.filter((x) => x !== pack.id);
+        } else {
+          if (state.pixelPacks.length >= 2) {
+            state.pixelPacks = [state.pixelPacks[1], pack.id];
+          } else {
+            state.pixelPacks.push(pack.id);
+          }
+        }
+        saveState();
+        renderSetup();
+        renderCategories();
+        renderRecommendations();
+      });
+      pixelPacksContainer.appendChild(btn);
+    });
+
+    pixelEcomContainer.innerHTML = '';
+    Engine.PIXEL_ECOM_CHOICES.forEach((choice) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'seg-btn' + (state.pixelEcom === choice.id ? ' active' : '');
+      btn.textContent = choice.label;
+      btn.addEventListener('click', () => {
+        state.pixelEcom = choice.id;
+        saveState();
+        renderSetup();
+        renderRecommendations();
+      });
+      pixelEcomContainer.appendChild(btn);
+    });
+  }
+
+  function renderCaps() {
+    const capDefs = [
+      { key: 'pixelPackPtsUsed', label: 'HDFC Pixel Play — 5% Packs (Monthly)', max: 500, unit: 'pts' },
+      { key: 'pixelEcomPtsUsed', label: 'HDFC Pixel Play — 3% E-Com (Monthly)', max: 500, unit: 'pts' },
+      { key: 'pixelUpiPtsUsed', label: 'HDFC Pixel Play — 1% RuPay UPI (Monthly)', max: 500, unit: 'pts' },
+      { key: 'scapiaUtilitySpendUsed', label: 'Scapia BOB — Utility Spend (Monthly)', max: 20000, unit: '₹' },
+      { key: 'scapiaCycleSpend', label: 'Scapia BOB — Lounge Unlock Target (Cycle)', max: 20000, unit: '₹' },
+      { key: 'flipkartAxisMyntraCbUsed', label: 'Flipkart Axis — Myntra 7.5% (Quarterly)', max: 4000, unit: '₹' },
+      { key: 'flipkartAxisFlipkartCbUsed', label: 'Flipkart Axis — Flipkart 5% (Quarterly)', max: 4000, unit: '₹' },
+      { key: 'flipkartAxisCleartripCbUsed', label: 'Flipkart Axis — Cleartrip 5% (Quarterly)', max: 4000, unit: '₹' }
+    ];
+
+    capsContainer.innerHTML = '';
+    capDefs.forEach((cap) => {
+      const val = Number(state.usage[cap.key] || 0);
+      const pct = Math.min(100, Math.round((val / cap.max) * 100));
+      const row = document.createElement('div');
+      row.className = 'cap-row';
+      row.innerHTML = `
+        <div class="row-between" style="margin-bottom:0">
+          <strong style="font-size:12px">${cap.label}</strong>
+          <span class="mini-hint">${pct}%</span>
+        </div>
+        <div class="cap-bar-bg">
+          <div class="cap-bar-fill ${pct >= 100 ? 'full' : ''}" style="width:${pct}%"></div>
+        </div>
+        <div class="cap-edit-row">
+          <span>Used (${cap.unit}) out of ${cap.max.toLocaleString('en-IN')}</span>
+          <input class="cap-input" type="number" min="0" value="${val}" data-cap-key="${cap.key}" />
+        </div>
+      `;
+      const input = row.querySelector('input');
+      input.addEventListener('change', () => {
+        state.usage[cap.key] = Math.max(0, Number(input.value) || 0);
+        saveState();
+        renderCaps();
+        renderRecommendations();
+      });
+      capsContainer.appendChild(row);
+    });
+  }
+
+  // Event Listeners
+  document.querySelectorAll('.seg-btn[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setMode(btn.dataset.mode);
+      renderRecommendations();
+    });
+  });
+
+  document.querySelectorAll('.amt-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const amt = Number(chip.dataset.amt);
+      currentAmount = amt;
+      amountInput.value = amt;
+      document.querySelectorAll('.amt-chip').forEach((c) => c.classList.toggle('active', c === chip));
+      renderRecommendations();
+    });
+  });
+
+  amountInput.addEventListener('input', () => {
+    currentAmount = Math.max(0, Number(amountInput.value) || 0);
+    document.querySelectorAll('.amt-chip').forEach((c) => {
+      c.classList.toggle('active', Number(c.dataset.amt) === currentAmount);
+    });
+    renderRecommendations();
+  });
+
+  clearAmountBtn.addEventListener('click', () => {
+    currentAmount = 0;
+    amountInput.value = '';
+    document.querySelectorAll('.amt-chip').forEach((c) => c.classList.remove('active'));
+    amountInput.focus();
+    renderRecommendations();
+  });
+
+  categorySearch.addEventListener('input', () => {
+    searchQuery = categorySearch.value;
+    renderCategories();
+  });
+
+  pureCashToggle.addEventListener('change', () => {
+    state.preferPureCash = pureCashToggle.checked;
+    saveState();
+    renderRecommendations();
+  });
+
+  kotakAbove2LToggle.addEventListener('change', () => {
+    state.kotakAbove2L = kotakAbove2LToggle.checked;
+    saveState();
+    renderRecommendations();
+  });
+
+  document.getElementById('resetMonthlyBtn').addEventListener('click', () => {
+    state.usage.pixelPackPtsUsed = 0;
+    state.usage.pixelEcomPtsUsed = 0;
+    state.usage.pixelUpiPtsUsed = 0;
+    state.usage.pixelInsurancePtsUsed = 0;
+    state.usage.scapiaUtilitySpendUsed = 0;
+    state.usage.scapiaCycleSpend = 0;
+    saveState();
+    renderCaps();
+    renderRecommendations();
+    showToast('Monthly caps reset');
+  });
+
+  document.getElementById('resetQuarterlyBtn').addEventListener('click', () => {
+    state.usage.flipkartAxisMyntraCbUsed = 0;
+    state.usage.flipkartAxisFlipkartCbUsed = 0;
+    state.usage.flipkartAxisCleartripCbUsed = 0;
+    saveState();
+    renderCaps();
+    renderRecommendations();
+    showToast('Quarterly Flipkart Axis caps reset');
+  });
+
+  // Bottom tabs
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('active', p.id === `tab-${target}`);
+      });
+    });
+  });
+
+  // PWA Service Worker & Install Prompt
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn.classList.remove('hidden');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.classList.add('hidden');
+  });
+
+  // Initial render
+  renderSetup();
+  renderCategories();
+  renderCaps();
+  renderRecommendations();
+})();
+
+</script>
+</body>
+</html>

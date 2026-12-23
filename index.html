@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CardWise — Best Card &amp; UPI Picker</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">₹%</div>
+        <div>
+          <h1>CardWise</h1>
+          <p class="subtitle">6-Card Instant Checkout Optimizer</p>
+        </div>
+      </div>
+      <button id="installBtn" class="install-btn hidden" type="button">Install App</button>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: RECOMMEND -->
+      <section id="tab-recommend" class="tab-panel active">
+        <!-- Payment Mode -->
+        <div class="card-block">
+          <div class="row-between">
+            <span class="section-label">1. How are you paying?</span>
+            <label class="toggle-pill" title="Prioritize direct cash/CashPoints over Scapia Travel Coins">
+              <input type="checkbox" id="pureCashToggle" />
+              <span>Pure Cash Only</span>
+            </label>
+          </div>
+          <div class="segmented" role="group" aria-label="Payment Mode">
+            <button type="button" class="seg-btn active" data-mode="pos">💳 Card Swipe / Tap</button>
+            <button type="button" class="seg-btn" data-mode="upi">📱 UPI QR Scan</button>
+            <button type="button" class="seg-btn" data-mode="online">🌐 Online / App</button>
+          </div>
+        </div>
+
+        <!-- Amount -->
+        <div class="card-block">
+          <div class="row-between">
+            <label for="amountInput" class="section-label">2. Bill Amount (₹)</label>
+            <span id="amountHint" class="mini-hint"></span>
+          </div>
+          <div class="amount-row">
+            <span class="rupee-prefix">₹</span>
+            <input id="amountInput" type="number" inputmode="numeric" min="0" step="1" value="1500" placeholder="Enter amount" />
+            <button id="clearAmountBtn" class="clear-btn" type="button" aria-label="Clear amount">✕</button>
+          </div>
+          <div class="quick-amounts">
+            <button type="button" class="chip amt-chip" data-amt="250">₹250</button>
+            <button type="button" class="chip amt-chip" data-amt="500">₹500</button>
+            <button type="button" class="chip amt-chip active" data-amt="1500">₹1,500</button>
+            <button type="button" class="chip amt-chip" data-amt="5000">₹5,000</button>
+            <button type="button" class="chip amt-chip" data-amt="15000">₹15,000</button>
+          </div>
+        </div>
+
+        <!-- Category / Store -->
+        <div class="card-block">
+          <div class="row-between">
+            <span class="section-label">3. Shop, Mall or Brand</span>
+            <span id="activePackBadge" class="mini-pill"></span>
+          </div>
+          <input id="categorySearch" type="search" class="search-input" placeholder="Search store/category (e.g. Croma, Mall, PVR, Fuel)..." />
+          <div id="categoryContainer" class="category-groups"></div>
+        </div>
+
+        <!-- Winner Banner -->
+        <div id="winnerBox" class="winner-card" aria-live="polite"></div>
+
+        <!-- Other Ranked Cards -->
+        <div class="card-block">
+          <div class="row-between">
+            <span class="section-label">Other Cards Ranked (Backup Options)</span>
+            <span id="preferenceIndicator" class="mini-hint"></span>
+          </div>
+          <div id="rankedList" class="ranked-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CHEAT SHEET -->
+      <section id="tab-cheatsheet" class="tab-panel">
+        <div class="card-block">
+          <h2>Quick Mall &amp; Shop Playbook</h2>
+          <p class="muted">Zero-typing reference when you're standing at the billing counter.</p>
+        </div>
+
+        <div class="cheat-grid">
+          <div class="cheat-card accent-emerald">
+            <div class="cheat-tag">MALLS &amp; SHOPS (CARD SWIPE / TAP)</div>
+            <h3>1. Scapia BOB (Visa) — 2.0% Travel</h3>
+            <p>Best overall offline return (10 Scapia Coins/₹100 = ₹2/₹100 on flights/hotels, min ₹20, uncapped). Also builds your ₹20k cycle lounge unlock.</p>
+            <div class="cheat-alt">Want real cash instead? Use <strong>Flipkart Axis (1% unlimited)</strong> or <strong>HDFC Pixel Play Visa (1%)</strong>.</div>
+          </div>
+
+          <div class="cheat-card accent-cyan">
+            <div class="cheat-tag">KIRANA / SMALL SHOPS (UPI QR &lt; ₹500)</div>
+            <h3>1. HDFC Pixel Play (RuPay) — 1.0% Cash</h3>
+            <p><strong>NEVER use Scapia RuPay under ₹500</strong> — it gives 0% below ₹500! Pixel Play RuPay gives 1% (up to ₹500/mo).</p>
+            <div class="cheat-alt">Backup if ₹500 cap hit: <strong>IndusInd Platinum RuPay (0.70%)</strong> &gt; <strong>ICICI Coral RuPay (0.50%)</strong>.</div>
+          </div>
+
+          <div class="cheat-card accent-blue">
+            <div class="cheat-tag">UPI QR SCAN (₹500 &amp; ABOVE)</div>
+            <h3>1. HDFC Pixel Play RuPay (1% Cash) or Scapia RuPay (1% Travel)</h3>
+            <p>Use <strong>Pixel Play RuPay</strong> first for ₹500/mo real CashPoints, then switch to <strong>Scapia BOB RuPay</strong> (uncapped 1% on ₹500+).</p>
+          </div>
+
+          <div class="cheat-card accent-amber">
+            <div class="cheat-tag">HIGH-REWARD BRANDS (CHECK FIRST!)</div>
+            <ul class="cheat-list">
+              <li><strong>Myntra:</strong> Flipkart Axis (<strong>7.5%</strong>, ₹4k/qtr cap) &gt; Pixel Play Fashion pack (5%)</li>
+              <li><strong>Flipkart / Cleartrip:</strong> Flipkart Axis (<strong>5%</strong>, ₹4k/qtr cap)</li>
+              <li><strong>PVR / Swiggy / Uber:</strong> Flipkart Axis (<strong>4% Unlimited</strong>)</li>
+              <li><strong>Croma / Reliance Digital / Smart Bazaar / Zomato / Blinkit / Nykaa / BMS / MMT:</strong> <strong>5%</strong> if inside your 2 chosen HDFC Pixel Play packs!</li>
+              <li><strong>Amazon:</strong> <strong>3%</strong> on HDFC Pixel Play (if chosen as 3% e-com platform)</li>
+            </ul>
+          </div>
+
+          <div class="cheat-card accent-rose">
+            <div class="cheat-tag">TRAPS &amp; 0% EXCLUSIONS</div>
+            <ul class="cheat-list">
+              <li><strong>Fuel:</strong> All 6 cards give <strong>0% rewards</strong>. Use Pixel Play or IndusInd (₹400–₹4,000) only for 1% surcharge waiver.</li>
+              <li><strong>Gold / Jewelry:</strong> Flipkart Axis gives <strong>0%</strong>. Use Scapia Visa (check store MCC) or Pixel Play Visa (1%, no EMI).</li>
+              <li><strong>Utilities / Insurance / Education / Rent:</strong> Flipkart Axis gives <strong>0%</strong>! Use Scapia Visa (2% utilities up to ₹20k/mo) or Pixel Play (1% cash; insurance capped 2k pts/mo).</li>
+              <li><strong>Redemption Fees:</strong> ICICI Coral (₹99+GST) &amp; IndusInd (~₹100) charge fees per redemption — redeem in bulk!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SETUP & CAPS -->
+      <section id="tab-setup" class="tab-panel">
+        <div class="card-block">
+          <h2>HDFC Pixel Play Setup</h2>
+          <p class="muted">Pick your exact 2 active 5% packs and 1 e-commerce platform so recommendations match your card.</p>
+
+          <div class="setup-subblock">
+            <span class="section-label">Your 2 Chosen 5% Packs (<span id="packCountLabel">2/2</span>)</span>
+            <div id="pixelPacksContainer" class="pack-grid"></div>
+          </div>
+
+          <div class="setup-subblock">
+            <span class="section-label">Your Chosen 3% E-Commerce Platform</span>
+            <div id="pixelEcomContainer" class="segmented"></div>
+          </div>
+
+          <div class="setup-subblock">
+            <label class="checkbox-row">
+              <input type="checkbox" id="kotakAbove2LToggle" />
+              <span>Kotak League: Already crossed ₹2,00,000 annual spend (unlocks 8 RP/₹150 on all spends)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <div class="row-between">
+            <h2>Monthly &amp; Quarterly Cap Tracker</h2>
+            <div class="btn-group-sm">
+              <button id="resetMonthlyBtn" type="button" class="btn-ghost">Reset Month</button>
+              <button id="resetQuarterlyBtn" type="button" class="btn-ghost">Reset Qtr</button>
+            </div>
+          </div>
+          <p class="muted">Tap "Log This Spend" after a payment on the Recommend tab, or adjust manually below.</p>
+          <div id="capsContainer" class="caps-list"></div>
+        </div>
+
+        <div class="card-block">
+          <h2>Put CardWise on Your Phone</h2>
+          <ol class="phone-steps">
+            <li><strong>Best (Installable App + Offline):</strong> Host this folder free on <em>Netlify Drop</em> or <em>GitHub Pages</em>, open the URL in Chrome (Android) or Safari (iOS), and tap <strong>Add to Home Screen</strong>.</li>
+            <li><strong>Instant (Zero Hosting):</strong> Send <code>cardwise-portable.html</code> to your phone (WhatsApp/Drive) and open it directly in Chrome/Browser!</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-btn active" data-tab="recommend">
+        <span class="nav-icon">⚡</span>
+        <span>Recommend</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cheatsheet">
+        <span class="nav-icon">📋</span>
+        <span>Cheat Sheet</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="setup">
+        <span class="nav-icon">⚙️</span>
+        <span>Cards &amp; Caps</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./cards-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
